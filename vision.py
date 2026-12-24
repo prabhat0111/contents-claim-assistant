@@ -20,7 +20,7 @@ client = genai.Client(
 
 def analyze(image, loss_type="unknown"):
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=[image, f"{PROMPT_V1}\nType of loss: {loss_type}"],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
