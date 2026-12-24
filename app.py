@@ -1,8 +1,8 @@
 import pandas as pd
 import streamlit as st
-from storage import save, new_run_id
 
 from pipeline import process_photo
+from storage import save, new_run_id
 
 st.title("Contents Claim Assistant")
 
@@ -14,10 +14,15 @@ if file:
 
     if st.button("Analyze"):
         with st.spinner("Analyzing..."):
-            st.session_state.results = process_photo(file, loss_type)
-            st.session_state.file_id = file.file_id
-            st.session_state.run_id = new_run_id()
-            save(st.session_state.run_id, "model", st.session_state.results)
+            try:
+                results = process_photo(file, loss_type)
+            except Exception as error:
+                st.error(f"Analysis failed. Try again in a minute. ({error})")
+            else:
+                st.session_state.results = results
+                st.session_state.file_id = file.file_id
+                st.session_state.run_id = new_run_id()
+                save(st.session_state.run_id, "model", results)
 
     if st.session_state.get("file_id") == file.file_id:
         table = st.data_editor(pd.DataFrame(st.session_state.results), num_rows="dynamic")
