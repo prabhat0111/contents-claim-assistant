@@ -11,6 +11,7 @@ For each item give:
 - reason: one line
 - visibility: full or partial
 - damage_cause: wear, loss_related, unclear or none
+- category: electronics, textile, furniture, document or other
 
 Rules:
 - Only list what is visible. Do not guess about hidden items or damage.
